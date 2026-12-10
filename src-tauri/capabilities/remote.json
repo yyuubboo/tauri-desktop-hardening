@@ -1,0 +1,15 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "remote-capability",
+  "description": "远程不可信页面。allow-secure-ping 是故意放进来的：模拟运维把 ACL 配错了，用来证明命令体里的第二道校验仍然拦得住",
+  "windows": ["shell"],
+  "webviews": ["remote"],
+  "remote": {
+    "urls": ["https://example.com/*", "https://example.com/"]
+  },
+  "permissions": [
+    "core:event:allow-listen",
+    "allow-public-ping",
+    "allow-secure-ping"
+  ]
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>Hardening Demo</title>
+  <style>
+    body { margin: 0; font: 15px/1.7 system-ui, "Microsoft YaHei", sans-serif; color: #1f2329; background: #fff; }
+    main { max-width: 46%; padding: 32px; }
+    h1 { font-size: 18px; margin: 0 0 4px; }
+    p.sub { color: #646a73; margin: 0 0 20px; font-size: 13px; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { padding: 8px 12px; border: 1px solid #e5e6eb; border-radius: 6px; margin-bottom: 8px; font-family: Consolas, monospace; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>本地 UI 层（可信）</h1>
+    <p class="sub">同一个 IPC 后端，同一条命令，不同 label 得到不同结果。</p>
+    <ul id="list"></ul>
+  </main>
+  <!-- 必须外链：CSP 的 script-src 'self' 会挡住内联脚本 -->
+  <script src="main.js"></script>
+</body>
+</html>

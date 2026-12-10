@@ -1,0 +1,13 @@
+# 应用级权限。Tauri 2 的自定义命令也要走 ACL：
+# 只有当某个 capability 引用了这里声明的权限，对应 webview 才调得动那条命令。
+# 换句话说，"命令写进 invoke_handler" ≠ "所有页面都能调"。
+
+[[permission]]
+identifier = "allow-public-ping"
+description = "允许调用不鉴权的 public_ping（演示用）"
+commands.allow = ["public_ping"]
+
+[[permission]]
+identifier = "allow-secure-ping"
+description = "允许调用 secure_ping。注意：拿到这条 ACL 不等于能通过，命令体里还有第二道来源校验"
+commands.allow = ["secure_ping"]

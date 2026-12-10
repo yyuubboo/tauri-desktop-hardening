@@ -1,0 +1,15 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "ui-capability",
+  "description": "本地 UI：窗口控制 + 事件 + 两条演示命令",
+  "windows": ["shell"],
+  "webviews": ["ui"],
+  "permissions": [
+    "core:event:default",
+    "core:window:allow-set-fullscreen",
+    "core:window:allow-set-always-on-top",
+    "core:window:allow-set-resizable",
+    "allow-public-ping",
+    "allow-secure-ping"
+  ]
+}

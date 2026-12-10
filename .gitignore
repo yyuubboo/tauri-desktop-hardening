@@ -1,0 +1,8 @@
+target/
+src-tauri/gen/schemas/
+node_modules/
+*.log
+run.out
+run.err
+.DS_Store
+Thumbs.db
