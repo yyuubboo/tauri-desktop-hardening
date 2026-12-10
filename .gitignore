@@ -6,3 +6,5 @@ run.out
 run.err
 .DS_Store
 Thumbs.db
+# 本地 CI 日志临时目录
+ci-log/
