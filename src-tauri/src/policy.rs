@@ -31,9 +31,7 @@ fn https_host(raw: &str) -> Option<String> {
     if scheme != "https" {
         return None;
     }
-    let authority = rest
-        .split(|c: char| c == '/' || c == '?' || c == '#')
-        .next()?;
+    let authority = rest.split(['/', '?', '#']).next()?;
     // 带 @ 即 userinfo（https://trusted@evil 这类钓鱼），整体拒绝。
     if authority.is_empty() || authority.contains('@') {
         return None;

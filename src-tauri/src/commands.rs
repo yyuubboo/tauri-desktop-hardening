@@ -8,10 +8,7 @@ use crate::policy;
 #[tauri::command]
 pub fn secure_ping(webview: tauri::Webview) -> Result<String, String> {
     let label = webview.label().to_owned();
-    let current = webview
-        .url()
-        .map(|url| url.to_string())
-        .unwrap_or_default();
+    let current = webview.url().map(|url| url.to_string()).unwrap_or_default();
 
     policy::authorize(&label, &current)?;
     log::info!("secure_ping 通过: label={label} url={current}");
@@ -23,10 +20,7 @@ pub fn secure_ping(webview: tauri::Webview) -> Result<String, String> {
 #[tauri::command]
 pub fn public_ping(webview: tauri::Webview) -> String {
     let label = webview.label();
-    let url = webview
-        .url()
-        .map(|url| url.to_string())
-        .unwrap_or_default();
+    let url = webview.url().map(|url| url.to_string()).unwrap_or_default();
     log::info!("public_ping 被调用: label={label} url={url}");
     "pong".to_owned()
 }

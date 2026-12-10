@@ -11,9 +11,8 @@
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use tauri::{
-    webview::PageLoadEvent,
-    window::Window,
-    App, LogicalPosition, LogicalSize, WebviewBuilder, WebviewUrl, WindowBuilder, WindowEvent,
+    webview::PageLoadEvent, window::Window, App, LogicalPosition, LogicalSize, WebviewBuilder,
+    WebviewUrl, WindowBuilder, WindowEvent,
 };
 
 use crate::policy;
@@ -98,21 +97,24 @@ pub fn init(app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
     window.add_child(ui, LogicalPosition::new(0.0, 0.0), size)?;
 
     // ---- 第 2 层：远程不可信页面 ----
-    let remote = WebviewBuilder::new(REMOTE, WebviewUrl::External(policy::remote_entry().parse()?))
-        .background_color((242, 244, 247, 255).into())
-        // 导航守卫：返回 false 直接取消这次导航，页面停在原处。
-        // 比"先跳过去再纠正"好——不会向目标站点泄露一次真实访问。
-        .on_navigation(|url| policy::allow_navigation(url.as_str()))
-        // 页面每次加载完成注入一次探针。用 eval 而不是 initialization_script，
-        // 因为 eval 走宿主执行通道，不受目标站点 CSP 限制。
-        .on_page_load(|webview, payload| {
-            log::info!("远程页面加载: {:?} {}", payload.event(), payload.url());
-            if payload.event() == PageLoadEvent::Finished {
-                if let Err(error) = webview.eval(REMOTE_PROBE) {
-                    log::warn!("远程探针注入失败: {error}");
-                }
+    let remote = WebviewBuilder::new(
+        REMOTE,
+        WebviewUrl::External(policy::remote_entry().parse()?),
+    )
+    .background_color((242, 244, 247, 255).into())
+    // 导航守卫：返回 false 直接取消这次导航，页面停在原处。
+    // 比"先跳过去再纠正"好——不会向目标站点泄露一次真实访问。
+    .on_navigation(|url| policy::allow_navigation(url.as_str()))
+    // 页面每次加载完成注入一次探针。用 eval 而不是 initialization_script，
+    // 因为 eval 走宿主执行通道，不受目标站点 CSP 限制。
+    .on_page_load(|webview, payload| {
+        log::info!("远程页面加载: {:?} {}", payload.event(), payload.url());
+        if payload.event() == PageLoadEvent::Finished {
+            if let Err(error) = webview.eval(REMOTE_PROBE) {
+                log::warn!("远程探针注入失败: {error}");
             }
-        });
+        }
+    });
     window.add_child(
         remote,
         LogicalPosition::new(size.width * 0.51, size.height * 0.46),

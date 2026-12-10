@@ -2,6 +2,7 @@
 
 mod app;
 mod commands;
+mod core;
 mod policy;
 
 fn main() {
